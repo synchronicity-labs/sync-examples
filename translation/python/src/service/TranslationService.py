@@ -20,18 +20,18 @@ class TranslationProcessor:
                   model: str = None
                   ) -> str:
         """
-        Transcribe an audio file using OpenAI's Whisper API.
+        Transcribe an audio file using OpenAI's transcription API.
         
         Args:
             audio_file_path (str): Path to the audio file
-            model (str): Model to use for transcription. Defaults to "whisper-1".
+            model (str): Model to use for transcription. Defaults to "gpt-transcribe".
 
         Returns:
             Str: Transcription response text containing the transcribed text
         """
         try:
             if not model:
-                model = "whisper-1"
+                model = "gpt-transcribe"
             with open(audio_file_path, "rb") as audio_file:
                 response = self.client.audio.transcriptions.create(
                     model=model,
@@ -47,8 +47,7 @@ class TranslationProcessor:
     def translate(self, 
                  text: str, 
                  args,
-                 preserve_formatting: bool = True,
-                 temperature: float = 0.3) -> str:
+                 preserve_formatting: bool = True) -> str:
         """
         Translate text using OpenAI's GPT models.
         
@@ -56,9 +55,8 @@ class TranslationProcessor:
             text (str): Text to translate
             source_language (str, optional): Source language.
             target_language (str, optional): Target language. Defaults to "Spanish".
-            model (str, optional): GPT model to use. Defaults to "gpt-3.5-turbo".
+            model (str, optional): GPT model to use. Defaults to "gpt-6-luna".
             preserve_formatting (bool, optional): Whether to preserve formatting. Defaults to True.
-            temperature (float, optional): Sampling temperature. Defaults to 0.3.
             
         Returns:
             str: Translated text
@@ -66,7 +64,7 @@ class TranslationProcessor:
         if not args.source_language:
             args.source_language = "the source language"
         if not args.gpt_model:
-            args.gpt_model = "gpt-3.5-turbo"
+            args.gpt_model = "gpt-6-luna"
         
         formatting_instruction = "maintaining the original formatting, paragraph breaks, and punctuation" if preserve_formatting else ""
         
@@ -83,8 +81,7 @@ class TranslationProcessor:
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": text}
-                ],
-                temperature=temperature
+                ]
             )
             
             return response.choices[0].message.content
