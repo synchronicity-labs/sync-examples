@@ -38,8 +38,8 @@ To get started, follow these steps:
 If you don't specify values for lipsync, OpenAI, and TTS options in the `args.py`, the following default settings will be applied:
 - `lipsync_model`: `"lipsync-2"`
 - `tts_model`: `"eleven_multilingual_v2"`
-- `transcription_model`: `"whisper-1"`
-- `gpt_model`: `"gpt-3.5-turbo"`
+- `transcription_model`: `"gpt-transcribe"`
+- `gpt_model`: `"gpt-6-luna"`
 
 4. **Update the API keys, video URL, target language**:
 

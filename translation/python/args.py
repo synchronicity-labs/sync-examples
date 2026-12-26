@@ -11,8 +11,8 @@ class Args:
 
     lipsync_model = "lipsync-2"
     tts_model = "eleven_multilingual_v2"
-    gpt_model = "gpt-3.5-turbo"
-    transcription_model = "whisper-1"
+    gpt_model = "gpt-6-luna"
+    transcription_model = "gpt-transcribe"
     
     voice_id = ""
     sync_mode = "bounce"
